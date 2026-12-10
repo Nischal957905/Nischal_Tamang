@@ -1,3 +1,4 @@
+import SiteShell from '@components/SiteShell'
 import HomePage from '@components/HomePage'
 import AboutPage from '@components/AboutPage'
 import ExperiencePage from '@components/ExperiencePage'
@@ -7,14 +8,14 @@ import ContactPage from '@components/ContactPage'
 
 const Home = () => {
   return (
-    <div>
+    <SiteShell>
       <HomePage />
       <AboutPage />
       <ExperiencePage />
       <DevelopPage />
       <DesignPage />
       <ContactPage />
-    </div>
+    </SiteShell>
   )
 }
 
