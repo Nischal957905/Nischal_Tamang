@@ -8,8 +8,7 @@ import { FaLinkedin } from 'react-icons/fa';
 const jumps = [
   { label: 'About', sectionId: 'about' },
   { label: 'Experience', sectionId: 'experience' },
-  { label: 'Work', sectionId: 'developments' },
-  { label: 'Design', sectionId: 'designs' },
+  { label: 'Work', sectionId: 'work' },
   { label: 'Contact', sectionId: 'contact' },
 ];
 
@@ -68,7 +67,7 @@ const HomePage = () => {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-10">
           <button
             type="button"
-            onClick={() => scrollTo('developments')}
+            onClick={() => scrollTo('work')}
             className="bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
           >
             View Work

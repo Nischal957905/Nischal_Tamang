@@ -1,43 +1,57 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import Link from "next/link";
-import Image from "next/image";
-import SectionMark from "@components/SectionMark";
+import Link from 'next/link';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import SectionMark from '@components/SectionMark';
 
 const ContactPage = () => {
   return (
-    <div id='contact' className='min-h-[100svh] bg-[var(--surface-2)] px-5 py-8 text-[var(--text-primary)] md:flex md:items-center md:justify-center md:py-12'>
-      <div className="grid w-full max-w-5xl gap-6 md:grid-cols-2 md:items-center">
-        <div className='md:order-2 md:border-l md:border-t md:border-[var(--border-soft)] md:pl-5 md:pt-5'>
-          <div className='relative h-[30svh] w-full overflow-hidden md:h-[50svh]'>
-            <Image
-              className='object-cover object-center transition duration-500 hover:scale-125'
-              src='/assets/images/tele.webp'
-              alt='Contact illustration'
-              fill
-              sizes='(min-width: 768px) 45vw, 100vw'
-            />
-          </div>
-        </div>
-        <div className="md:order-1">
-          <SectionMark index="05" label="Contact" className="pb-4" />
-          <h1 className="pb-4 pt-2 text-[28px] font-bold md:text-[36px] 2xl:text-[41px]">Contact Me</h1>
-          <p className="max-w-xl text-[14px] font-bold leading-tight text-[var(--text-secondary)] 2xl:text-[22px]">Available for freelance projects, collaborations, and full-time software engineering roles.</p>
-          <p className="max-w-xl pb-6 pt-4 text-[14px] font-bold leading-tight text-[var(--text-muted)] 2xl:text-[22px]">Send a message or connect through one of the platforms below.</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nischalt80@gmail.com' target="_blank" rel="noopener noreferrer" className="border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-[14px] font-bold text-white transition hover:bg-transparent hover:text-[var(--accent)]">
-              Email Me
-            </Link>
-            <Link href='https://www.linkedin.com/in/nischal-tamang-072058240/' target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border border-[var(--border-soft)] px-4 py-2 text-[14px] font-bold transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
-              <FaLinkedin /> LinkedIn
-            </Link>
-            <Link href='https://github.com/Nischal957905' target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border border-[var(--border-soft)] px-4 py-2 text-[14px] font-bold transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
-              <FaGithub /> GitHub
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+    <section id="contact" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-24">
+      <SectionMark index="04" label="Contact" className="pb-6" />
 
-export default ContactPage
+      <h2 className="max-w-[12ch] text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        Let&apos;s work together.
+      </h2>
+
+      <p className="mt-5 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
+        Open to freelance projects, collaborations, and full-time software engineering roles.
+      </p>
+
+      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Link
+          href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nischalt80@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
+        >
+          Email Me
+        </Link>
+        <Link
+          href="https://www.linkedin.com/in/nischal-tamang-072058240/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+        >
+          <FaLinkedin /> LinkedIn
+        </Link>
+        <Link
+          href="https://github.com/Nischal957905"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+        >
+          <FaGithub /> GitHub
+        </Link>
+      </div>
+
+      <p className="mt-10 text-[14px] text-[var(--text-subtle)]">
+        <Link
+          href="mailto:nischalt80@gmail.com"
+          className="transition hover:text-[var(--accent)]"
+        >
+          nischalt80@gmail.com
+        </Link>
+      </p>
+    </section>
+  );
+};
+
+export default ContactPage;

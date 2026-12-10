@@ -104,6 +104,10 @@ body {
     background: transparent;
 }
 
+.doc-section {
+    border-top: 1px solid var(--border-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero-copy,
     .hero-kicker,
