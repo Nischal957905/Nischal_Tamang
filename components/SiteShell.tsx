@@ -5,15 +5,13 @@ import Link from 'next/link';
 import { BsGithub } from 'react-icons/bs';
 import { FaLinkedin } from 'react-icons/fa';
 import { FiMoon, FiSun } from 'react-icons/fi';
-import { RiMenu2Fill } from 'react-icons/ri';
-import { AiOutlineCloseCircle } from 'react-icons/ai';
 
 const menuItems = [
-  { label: 'About', sectionId: 'about' },
-  { label: 'Experience', sectionId: 'experience' },
-  { label: 'Work', sectionId: 'developments' },
-  { label: 'Design', sectionId: 'designs' },
-  { label: 'Contact', sectionId: 'contact' },
+  { label: 'About', sectionId: 'about', hint: 'Who I am' },
+  { label: 'Experience', sectionId: 'experience', hint: 'Where I have worked' },
+  { label: 'Work', sectionId: 'developments', hint: 'Selected builds' },
+  { label: 'Design', sectionId: 'designs', hint: 'UI explorations' },
+  { label: 'Contact', sectionId: 'contact', hint: 'Say hello' },
 ];
 
 type SiteShellProps = {
@@ -23,7 +21,6 @@ type SiteShellProps = {
 const SiteShell = ({ children }: SiteShellProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -53,33 +50,20 @@ const SiteShell = ({ children }: SiteShellProps) => {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['home', ...menuItems.map((item) => item.sectionId)];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        return;
+      }
 
-    if (elements.length === 0) {
-      return;
-    }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsMenuOpen((current) => !current);
+      }
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-18% 0px -60% 0px',
-        threshold: [0.12, 0.3, 0.55],
-      },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const toggleTheme = () => {
@@ -93,135 +77,142 @@ const SiteShell = ({ children }: SiteShellProps) => {
 
   const navigationLink = (sectionId: string) => {
     setIsMenuOpen(false);
-    setActiveSection(sectionId);
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    }, 40);
+  };
+
+  const ringStyle = {
+    background: `conic-gradient(var(--accent) ${scrollProgress * 360}deg, var(--border-soft) 0deg)`,
   };
 
   return (
-    <div className="site-shell min-h-[100svh] bg-[var(--surface-2)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-50 border-b border-[var(--border-soft)] bg-[var(--surface-2)]/90 backdrop-blur">
-        <div
-          className="scroll-progress absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--accent)] transition-transform duration-75 ease-out"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-          aria-hidden="true"
-        />
+    <div className="site-shell relative min-h-[100svh] bg-[var(--surface-2)] text-[var(--text-primary)]">
+      <div className="mx-auto max-w-3xl">{children}</div>
 
-        <div className="mx-auto flex max-w-3xl items-center gap-4 px-5 py-3.5 md:px-6">
+      {/* Floating corner control */}
+      <div className="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 md:bottom-7 md:right-7">
+        <div className="pointer-events-auto flex flex-col items-end gap-2">
           <button
             type="button"
-            onClick={() => navigationLink('home')}
-            className="shrink-0 text-[15px] font-semibold tracking-tight transition hover:text-[var(--accent)]"
+            onClick={toggleTheme}
+            className="flex h-10 w-10 items-center justify-center border border-[var(--border-soft)] bg-[var(--surface-1)]/90 text-[var(--text-muted)] backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
-            Nischal Tamang
+            {theme === 'dark' ? <FiSun className="text-[16px]" /> : <FiMoon className="text-[16px]" />}
           </button>
 
-          <nav className="ml-auto hidden items-center gap-5 md:flex" aria-label="Primary">
-            {menuItems.map((item) => {
-              const isActive = activeSection === item.sectionId;
-              return (
-                <button
-                  key={item.sectionId}
-                  type="button"
-                  onClick={() => navigationLink(item.sectionId)}
-                  className={`relative pb-0.5 text-[13px] font-medium transition ${
-                    isActive
-                      ? 'text-[var(--text-primary)]'
-                      : 'text-[var(--text-subtle)] hover:text-[var(--text-secondary)]'
-                  }`}
-                  aria-current={isActive ? 'true' : undefined}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute inset-x-0 -bottom-0.5 h-px bg-[var(--accent)] transition-opacity ${
-                      isActive ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3 text-[var(--text-subtle)] md:ml-1">
-            <Link
-              href="https://github.com/Nischal957905"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="hidden transition hover:text-[var(--accent)] sm:inline-flex"
-            >
-              <BsGithub className="text-[17px]" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/nischal-tamang-072058240/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="hidden transition hover:text-[var(--accent)] sm:inline-flex"
-            >
-              <FaLinkedin className="text-[17px]" />
-            </Link>
-            <button
-              type="button"
-              className="transition hover:text-[var(--accent)]"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              {theme === 'dark' ? <FiSun className="text-[16px]" /> : <FiMoon className="text-[16px]" />}
-            </button>
-            <button
-              type="button"
-              className="relative flex h-8 w-8 items-center justify-center md:hidden"
-              onClick={() => setIsMenuOpen((current) => !current)}
-              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMenuOpen}
-            >
-              <RiMenu2Fill
-                className={`absolute text-[19px] transition duration-300 ${
-                  isMenuOpen ? 'scale-75 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
-                }`}
-              />
-              <AiOutlineCloseCircle
-                className={`absolute text-[20px] text-[var(--accent)] transition duration-300 ${
-                  isMenuOpen ? 'scale-100 rotate-0 opacity-100' : 'scale-75 -rotate-90 opacity-0'
-                }`}
-              />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((current) => !current)}
+            className="nav-orb relative flex h-14 w-14 items-center justify-center"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="command-nav"
+          >
+            <span className="absolute inset-0 rounded-full opacity-90" style={ringStyle} aria-hidden="true" />
+            <span className="absolute inset-[3px] rounded-full bg-[var(--surface-1)]" aria-hidden="true" />
+            <span className="relative text-[13px] font-bold tracking-[0.08em] text-[var(--text-primary)]">
+              {isMenuOpen ? 'ESC' : 'NT'}
+            </span>
+          </button>
         </div>
+      </div>
+
+      {/* Command-style overlay */}
+      <div
+        className={`fixed inset-0 z-50 transition-all duration-300 ${
+          isMenuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        aria-hidden={!isMenuOpen}
+      >
+        <button
+          type="button"
+          className="absolute inset-0 bg-[var(--surface-2)]/85 backdrop-blur-md"
+          aria-label="Close menu overlay"
+          onClick={() => setIsMenuOpen(false)}
+        />
 
         <nav
-          className={`overflow-hidden border-t border-[var(--border-soft)] transition-all duration-300 ease-out md:hidden ${
-            isMenuOpen ? 'max-h-72 opacity-100' : 'pointer-events-none max-h-0 opacity-0'
+          id="command-nav"
+          className={`command-nav absolute inset-0 flex items-center justify-center px-6 transition duration-300 ${
+            isMenuOpen ? 'translate-y-0' : 'translate-y-3'
           }`}
-          aria-label="Mobile"
+          aria-label="Primary"
         >
-          <ul className="mx-auto max-w-3xl px-5 py-2">
-            {menuItems.map((item) => {
-              const isActive = activeSection === item.sectionId;
-              return (
+          <div className="w-full max-w-lg">
+            <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--border-soft)] pb-4">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+                  Navigate
+                </p>
+                <p className="pt-1 text-[15px] text-[var(--text-muted)]">Jump to a section</p>
+              </div>
+              <p className="hidden text-[12px] text-[var(--text-subtle)] sm:block">
+                <kbd className="border border-[var(--border-soft)] px-1.5 py-0.5">Ctrl</kbd>
+                {' + '}
+                <kbd className="border border-[var(--border-soft)] px-1.5 py-0.5">K</kbd>
+              </p>
+            </div>
+
+            <ul className="space-y-1">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigationLink('home')}
+                  className="command-link group flex w-full items-baseline justify-between gap-4 px-2 py-3 text-left transition hover:bg-[var(--accent)]/10"
+                >
+                  <span className="text-[clamp(1.6rem,5vw,2.25rem)] font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                    Home
+                  </span>
+                  <span className="text-[13px] text-[var(--text-subtle)]">Top</span>
+                </button>
+              </li>
+              {menuItems.map((item, index) => (
                 <li key={item.sectionId}>
                   <button
                     type="button"
                     onClick={() => navigationLink(item.sectionId)}
-                    className={`flex w-full items-center justify-between py-3 text-[14px] font-medium transition ${
-                      isActive ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]'
-                    }`}
-                    aria-current={isActive ? 'true' : undefined}
+                    className="command-link group flex w-full items-baseline justify-between gap-4 px-2 py-3 text-left transition hover:bg-[var(--accent)]/10"
                   >
-                    {item.label}
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
-                      {item.sectionId.slice(0, 3)}
+                    <span className="flex items-baseline gap-3">
+                      <span className="text-[12px] font-medium text-[var(--text-subtle)]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-[clamp(1.6rem,5vw,2.25rem)] font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                        {item.label}
+                      </span>
                     </span>
+                    <span className="text-[13px] text-[var(--text-subtle)]">{item.hint}</span>
                   </button>
                 </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </header>
+              ))}
+            </ul>
 
-      <div className="mx-auto max-w-3xl">{children}</div>
+            <div className="mt-10 flex items-center gap-4 border-t border-[var(--border-soft)] pt-5 text-[var(--text-subtle)]">
+              <Link
+                href="https://github.com/Nischal957905"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="transition hover:text-[var(--accent)]"
+              >
+                <BsGithub className="text-[20px]" />
+              </Link>
+              <Link
+                href="https://www.linkedin.com/in/nischal-tamang-072058240/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="transition hover:text-[var(--accent)]"
+              >
+                <FaLinkedin className="text-[20px]" />
+              </Link>
+              <span className="ml-auto text-[12px] tracking-wide">Press Esc to close</span>
+            </div>
+          </div>
+        </nav>
+      </div>
     </div>
   );
 };
