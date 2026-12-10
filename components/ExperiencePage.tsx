@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { FiBriefcase, FiCode } from "react-icons/fi";
+import SectionMark from "@components/SectionMark";
 
 type ExperienceItem = {
   role: string;
@@ -36,10 +37,10 @@ const ExperiencePage = () => {
   return (
     <section id="experience" className="bg-[var(--surface-1)] px-5 py-10 text-[var(--text-primary)] md:py-14 2xl:py-20">
       <div className="mx-auto w-full max-w-5xl">
+        <SectionMark index="02" label="Experience" className="pb-5" />
         <div className="grid gap-6 border-t border-[var(--border-soft)] pt-5 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
           <div>
-            <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] 2xl:text-[18px]">Experience</p>
-            <h1 className="max-w-md pb-4 pt-3 text-[28px] font-semibold leading-tight md:text-[36px] 2xl:text-[48px]">
+            <h1 className="max-w-md pb-4 text-[28px] font-semibold leading-tight md:text-[36px] 2xl:text-[48px]">
               Real-world engineering experience.
             </h1>
             <p className="max-w-md text-[14px] font-normal leading-relaxed text-[var(--text-muted)] 2xl:text-[20px]">

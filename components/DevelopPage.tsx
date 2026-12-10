@@ -1,4 +1,5 @@
 import WorkCard from '@components/cards/WorkCard'
+import SectionMark from '@components/SectionMark'
 import { FaNodeJs } from "react-icons/fa";
 import { SiNextdotjs } from "react-icons/si";
 import Link from 'next/link';
@@ -26,8 +27,9 @@ const DevelopPage = () => {
 
   return (
     <div id="developments" className="bg-[var(--surface-2)] px-5 py-10 text-[var(--text-primary)] md:py-14 2xl:py-20">
-      <h1 className="pb-8 text-center text-[26px] font-semibold md:text-[32px] 2xl:text-[48px]">Some of My Works</h1>
       <div className='mx-auto w-full max-w-5xl'>
+        <SectionMark index="03" label="Work" className="justify-center pb-4" />
+        <h1 className="pb-8 text-center text-[26px] font-semibold md:text-[32px] 2xl:text-[48px]">Some of My Works</h1>
         <div className='grid gap-6 border-t border-[var(--border-soft)] pt-5 md:grid-cols-2 md:gap-0'>
           <div className='md:border-r md:border-[var(--border-soft)] md:pr-5'>
             <WorkCard pictureSource={developData[0].image} title={developData[0].title} introduction={developData[0].intro} conclusion={developData[0].outro} stack={<FaNodeJs/>} link={developData[0].link} purpose={true} tags={developData[0].tags}/>

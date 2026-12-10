@@ -1,4 +1,5 @@
 import WorkCard from '@components/cards/WorkCard'
+import SectionMark from '@components/SectionMark'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -42,8 +43,9 @@ const DesignPage = () => {
 
   return (
     <div id="designs" className="bg-[var(--surface-1)] px-5 py-10 text-[var(--text-primary)] md:py-14 2xl:py-20">
-      <h1 className="pb-8 text-center text-[26px] font-semibold md:text-[32px] 2xl:text-[48px]">Some of My Designs</h1>
       <div className='mx-auto w-full max-w-5xl'>
+        <SectionMark index="04" label="Design" className="justify-center pb-4" />
+        <h1 className="pb-8 text-center text-[26px] font-semibold md:text-[32px] 2xl:text-[48px]">Some of My Designs</h1>
         <div className='grid gap-6 border-t border-[var(--border-soft)] pt-5 md:grid-cols-2 md:gap-0'>
           <div className='md:border-r md:border-[var(--border-soft)] md:pr-5'>
             <WorkCard pictureSource={designData[0].image} title={designData[0].title} introduction={designData[0].intro} conclusion={designData[0].outro} stack={<FigmaIcon/>} link={designData[0].link} purpose={false} tags={designData[0].tags}/>

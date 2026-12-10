@@ -1,6 +1,7 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
+import SectionMark from "@components/SectionMark";
 
 const ContactPage = () => {
   return (
@@ -18,7 +19,7 @@ const ContactPage = () => {
           </div>
         </div>
         <div className="md:order-1">
-          <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] 2xl:text-[18px]">Let&apos;s connect</p>
+          <SectionMark index="05" label="Contact" className="pb-4" />
           <h1 className="pb-4 pt-2 text-[28px] font-bold md:text-[36px] 2xl:text-[41px]">Contact Me</h1>
           <p className="max-w-xl text-[14px] font-bold leading-tight text-[var(--text-secondary)] 2xl:text-[22px]">Available for freelance projects, collaborations, and full-time software engineering roles.</p>
           <p className="max-w-xl pb-6 pt-4 text-[14px] font-bold leading-tight text-[var(--text-muted)] 2xl:text-[22px]">Send a message or connect through one of the platforms below.</p>

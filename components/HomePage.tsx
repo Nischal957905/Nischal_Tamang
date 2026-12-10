@@ -1,6 +1,41 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { BsGithub } from 'react-icons/bs';
+import { FaLinkedin } from 'react-icons/fa';
+
+const jumps = [
+  { label: 'About', sectionId: 'about' },
+  { label: 'Experience', sectionId: 'experience' },
+  { label: 'Work', sectionId: 'developments' },
+  { label: 'Design', sectionId: 'designs' },
+  { label: 'Contact', sectionId: 'contact' },
+];
+
 const HomePage = () => {
+  const [tocOpacity, setTocOpacity] = useState(1);
+
+  useEffect(() => {
+    const home = document.getElementById('home');
+    if (!home) {
+      return;
+    }
+
+    const onScroll = () => {
+      const rect = home.getBoundingClientRect();
+      const fadeStart = 40;
+      const fadeEnd = Math.max(home.offsetHeight * 0.55, 220);
+      const traveled = Math.max(0, -rect.top);
+      const next = traveled <= fadeStart ? 1 : Math.max(0, 1 - (traveled - fadeStart) / (fadeEnd - fadeStart));
+      setTocOpacity(next);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollTo = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -46,16 +81,54 @@ const HomePage = () => {
             Contact
           </button>
         </div>
-      </div>
 
-      <button
-        type="button"
-        onClick={() => scrollTo('about')}
-        className="hero-scroll-hint mt-20 flex items-center gap-2 self-start text-[13px] font-medium tracking-[0.08em] text-[var(--text-subtle)] transition hover:text-[var(--text-secondary)] md:mt-24"
-      >
-        <span className="hero-scroll-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-        Scroll
-      </button>
+        <nav
+          className="hero-toc mt-12 border-t border-[var(--border-soft)] pt-6 transition-opacity duration-200"
+          style={{ opacity: tocOpacity, pointerEvents: tocOpacity < 0.08 ? 'none' : 'auto' }}
+          aria-label="On this page"
+        >
+          <p className="pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-subtle)]">
+            On this page
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {jumps.map((item, index) => (
+              <li key={item.sectionId}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo(item.sectionId)}
+                  className="group inline-flex items-baseline gap-2 text-[15px] text-[var(--text-secondary)] transition hover:text-[var(--accent)] md:text-[16px]"
+                >
+                  <span className="font-mono text-[11px] text-[var(--text-subtle)] group-hover:text-[var(--accent)]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-10 flex items-center gap-4 text-[var(--text-subtle)]">
+          <Link
+            href="https://github.com/Nischal957905"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="transition hover:text-[var(--accent)]"
+          >
+            <BsGithub className="text-[20px]" />
+          </Link>
+          <Link
+            href="https://www.linkedin.com/in/nischal-tamang-072058240/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="transition hover:text-[var(--accent)]"
+          >
+            <FaLinkedin className="text-[20px]" />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 };

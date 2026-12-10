@@ -100,26 +100,16 @@ body {
     }
 }
 
-.nav-orb {
-    transition: transform 200ms ease;
-}
-
-.nav-orb:hover {
-    transform: scale(1.04);
-}
-
-.command-nav .command-link {
-    border-radius: 2px;
+.theme-chip {
+    background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .hero-copy,
     .hero-kicker,
-    .hero-scroll-hint,
-    .hero-scroll-dot,
-    .nav-orb {
+    .hero-toc {
         animation: none;
-        transition: none;
+        transition: none !important;
     }
 }
 

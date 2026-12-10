@@ -11,6 +11,7 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import Image from "next/image";
+import SectionMark from "@components/SectionMark";
 
 type AboutSlide = {
   title: string;
@@ -56,7 +57,10 @@ const AboutPage = () => {
 
   return (
     <div id="about" className="min-h-[100svh] bg-[var(--surface-2)] px-5 text-[var(--text-primary)] md:h-[100svh] md:min-h-0 md:overflow-hidden">
-      <h1 className="pb-8 pt-10 text-center text-[26px] font-semibold md:pb-8 md:pt-14 md:text-[30px] 2xl:text-[48px]">More on What I Do.</h1>
+      <div className="mx-auto w-full max-w-5xl pt-10 md:pt-14">
+        <SectionMark index="01" label="About" className="justify-center md:justify-start" />
+      </div>
+      <h1 className="pb-8 pt-4 text-center text-[26px] font-semibold md:pb-8 md:pt-5 md:text-[30px] 2xl:text-[48px]">More on What I Do.</h1>
 
       <div className="mx-auto w-full max-w-5xl overflow-hidden">
         <div
