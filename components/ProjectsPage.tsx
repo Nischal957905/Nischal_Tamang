@@ -3,7 +3,8 @@ import SectionMark from '@components/SectionMark';
 
 type ProjectItem = {
   title: string;
-  summary: string;
+  intro: string;
+  outro: string;
   kind: 'Build' | 'Design';
   href: string;
   hrefLabel: string;
@@ -13,39 +14,43 @@ type ProjectItem = {
 const projects: ProjectItem[] = [
   {
     title: 'Recommendation System',
-    summary:
-      'Full-stack MERN app that recommends consultancies across Nepal and lets users compare institutions side by side.',
+    intro: 'Fully responsive and functional full stack system built on top of MERN stack.',
+    outro:
+      'System allowing users to gain recommendation of consultancies all over Nepal as well as compare the desired institutions to find the one best fit for them.',
     kind: 'Build',
     href: 'https://github.com/Nischal957905/Recomendation_Comparison_System',
     hrefLabel: 'View on GitHub',
-    tags: ['MERN', 'Full Stack'],
+    tags: ['MERN', 'Recommendation', 'Full Stack'],
   },
   {
     title: 'Washing Center Website',
-    summary:
-      'Next.js business site for a washing center — services, story, and a clearer path for new customers.',
+    intro: 'Fully responsive and functional full stack system built on top of NEXT.js.',
+    outro:
+      'Front-end as well as backend design for the owners of washing center to relay their services and stories to their customers, and a mean for them to attract new customers.',
     kind: 'Build',
     href: 'https://aanand-washing-center.vercel.app/',
     hrefLabel: 'Visit live site',
-    tags: ['Next.js', 'Business'],
+    tags: ['Next.js', 'Business Site', 'Responsive'],
   },
   {
     title: 'Portfolio Web UI',
-    summary:
-      'Figma UI for a personal portfolio focused on clear hierarchy and skill presentation.',
+    intro: 'Fully responsive and highly attractive design for the website project.',
+    outro:
+      'Personal portfolio design elevating user experience and relaying user skills up to the point. Tools like Figma, Canva, Adobe and others have been used.',
     kind: 'Design',
     href: 'https://www.figma.com/design/a4l4ZzEtPWG4LT46YCC9va/Artist--Portfolio?node-id=0-1&p=f&t=vKnC2MIttCzFroV6-0',
     hrefLabel: 'Open in Figma',
-    tags: ['Figma', 'UI'],
+    tags: ['Portfolio', 'Figma', 'UI Design'],
   },
   {
     title: 'Washing Center UI',
-    summary:
-      'Client UI exploration in Figma for the washing center brand — layout, components, and responsive frames.',
+    intro: 'Fully responsive and highly attractive design for the website of the client.',
+    outro:
+      'Elegant and Classic design with the help of tools like Figma, Canva, Adobe and much more.',
     kind: 'Design',
     href: 'https://www.figma.com/file/Ld13tQSgjZZ9y1wyfwwL5f/Washing-Center-Design?type=design&node-id=0%3A1&mode=design&t=WcqA0tBKhoG9wxLS-1',
     hrefLabel: 'Open in Figma',
-    tags: ['Figma', 'Client'],
+    tags: ['Client Work', 'Figma', 'Responsive'],
   },
 ];
 
@@ -55,11 +60,8 @@ const ProjectsPage = () => {
       <SectionMark index="03" label="Work" className="pb-6" />
 
       <h2 className="max-w-[14ch] text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
-        Selected projects.
+        Some of my works.
       </h2>
-      <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
-        Builds and UI explorations — problem, approach, and a direct link out.
-      </p>
 
       <ul className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
         {projects.map((project) => (
@@ -80,8 +82,11 @@ const ProjectsPage = () => {
               </span>
             </div>
 
-            <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]">
-              {project.summary}
+            <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-secondary)] md:text-[17px]">
+              {project.intro}
+            </p>
+            <p className="mt-2 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]">
+              {project.outro}
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

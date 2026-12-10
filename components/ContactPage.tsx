@@ -7,12 +7,18 @@ const ContactPage = () => {
     <section id="contact" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-24">
       <SectionMark index="04" label="Contact" className="pb-6" />
 
-      <h2 className="max-w-[12ch] text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
-        Let&apos;s work together.
+      <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] md:text-[14px]">
+        Let&apos;s connect
+      </p>
+      <h2 className="max-w-[12ch] pt-3 text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        Contact Me
       </h2>
 
-      <p className="mt-5 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
-        Open to freelance projects, collaborations, and full-time software engineering roles.
+      <p className="mt-5 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-[18px]">
+        Available for freelance projects, collaborations, and full-time software engineering roles.
+      </p>
+      <p className="mt-3 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
+        Send a message or connect through one of the platforms below.
       </p>
 
       <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -41,15 +47,6 @@ const ContactPage = () => {
           <FaGithub /> GitHub
         </Link>
       </div>
-
-      <p className="mt-10 text-[14px] text-[var(--text-subtle)]">
-        <Link
-          href="mailto:nischalt80@gmail.com"
-          className="transition hover:text-[var(--accent)]"
-        >
-          nischalt80@gmail.com
-        </Link>
-      </p>
     </section>
   );
 };
