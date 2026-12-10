@@ -8,39 +8,29 @@ const HomePage = () => {
   return (
     <section
       id="home"
-      className="relative px-5 pb-14 pt-10 md:px-6 lg:min-h-[100svh] lg:pb-20 lg:pt-16"
+      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center px-5 py-16 md:px-6 md:py-20"
     >
-      <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10 opacity-70 lg:opacity-40" aria-hidden="true" />
+      <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="hero-copy max-w-xl">
-        {/* Mobile/tablet identity — desktop gets this from the sticky rail */}
-        <div className="lg:hidden">
-          <h1 className="text-[clamp(2.5rem,9vw,3.75rem)] font-bold tracking-tight leading-[0.95]">
-            Nischal Tamang
-          </h1>
-          <p className="pt-4 text-[17px] font-medium text-[var(--text-secondary)]">
-            Software Engineer &amp; UI Designer
-          </p>
-          <p className="max-w-[34rem] pt-4 text-[15px] leading-relaxed text-[var(--text-muted)]">
-            I build responsive web apps and clean interfaces focused on usability, performance, and clarity.
-          </p>
-        </div>
+      <div className="hero-copy">
+        <p className="hero-kicker flex items-center gap-3 text-[12px] font-semibold tracking-[0.2em] text-[var(--accent)]">
+          <span className="inline-block h-px w-8 bg-[var(--accent)]" aria-hidden="true" />
+          Software &amp; design
+        </p>
 
-        {/* Desktop: text-only intro without repeating the brand block */}
-        <div className="hidden lg:block">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-            Portfolio
-          </p>
-          <h1 className="sr-only">Nischal Tamang</h1>
-          <p className="max-w-[32rem] pt-4 text-[28px] font-semibold leading-snug tracking-tight text-[var(--text-primary)]">
-            Clean interfaces. Solid engineering. Work that holds up in production.
-          </p>
-          <p className="max-w-[30rem] pt-4 text-[15px] leading-relaxed text-[var(--text-muted)]">
-            Selected projects and experience below — scroll, or jump from the left.
-          </p>
-        </div>
+        <h1 className="max-w-[14ch] pt-5 text-[clamp(2.85rem,11vw,4.6rem)] font-bold leading-[0.92] tracking-[-0.03em]">
+          Nischal Tamang
+        </h1>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
+        <p className="pt-5 text-[17px] font-medium text-[var(--text-secondary)] md:text-[18px]">
+          Software Engineer &amp; UI Designer
+        </p>
+
+        <p className="max-w-[36rem] pt-4 text-[15px] leading-relaxed text-[var(--text-muted)] md:text-[16px]">
+          I build responsive web apps and clean interfaces focused on usability, performance, and clarity.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-9">
           <button
             type="button"
             onClick={() => scrollTo('developments')}
@@ -57,6 +47,15 @@ const HomePage = () => {
           </button>
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => scrollTo('about')}
+        className="hero-scroll-hint mt-16 flex items-center gap-2 self-start text-[12px] font-medium tracking-[0.08em] text-[var(--text-subtle)] transition hover:text-[var(--text-secondary)] md:mt-20"
+      >
+        <span className="hero-scroll-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+        Scroll
+      </button>
     </section>
   );
 };

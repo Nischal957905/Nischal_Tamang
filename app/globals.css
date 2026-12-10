@@ -14,7 +14,7 @@
     --border-medium: rgba(255, 255, 255, 0.35);
     --overlay: rgba(44, 44, 44, 0.95);
     --accent: #0C8CE9;
-    --hero-glow: rgba(12, 140, 233, 0.10);
+    --hero-glow: rgba(12, 140, 233, 0.11);
 }
 
 :root[data-theme="light"] {
@@ -28,7 +28,7 @@
     --border-soft: rgba(18, 24, 38, 0.14);
     --border-medium: rgba(18, 24, 38, 0.28);
     --overlay: rgba(244, 247, 250, 0.95);
-    --hero-glow: rgba(12, 140, 233, 0.08);
+    --hero-glow: rgba(12, 140, 233, 0.09);
 }
 
 *,
@@ -57,17 +57,30 @@ body {
 
 .hero-atmosphere {
     background:
-        radial-gradient(ellipse 60% 50% at 100% 0%, var(--hero-glow), transparent 55%);
+        linear-gradient(180deg, var(--surface-1) 0%, transparent 42%),
+        radial-gradient(ellipse 80% 55% at 0% 30%, var(--hero-glow), transparent 58%);
 }
 
 .hero-copy {
-    animation: hero-rise 700ms ease-out both;
+    animation: hero-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-kicker {
+    animation: hero-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.hero-scroll-hint {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.hero-scroll-dot {
+    animation: hero-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes hero-rise {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
@@ -75,12 +88,25 @@ body {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hero-copy {
-        animation: none;
+@keyframes hero-pulse {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(0);
     }
+    50% {
+        opacity: 1;
+        transform: translateY(3px);
+    }
+}
 
-    .nav-indicator {
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy,
+    .hero-kicker,
+    .hero-scroll-hint,
+    .hero-scroll-dot,
+    .scroll-progress {
+        animation: none;
         transition: none;
     }
 }

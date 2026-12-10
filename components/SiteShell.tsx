@@ -24,6 +24,7 @@ const SiteShell = ({ children }: SiteShellProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [activeSection, setActiveSection] = useState('home');
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
@@ -37,6 +38,18 @@ const SiteShell = ({ children }: SiteShellProps) => {
     const nextTheme = savedTheme === 'light' ? 'light' : 'dark';
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setScrollProgress(max > 0 ? Math.min(doc.scrollTop / max, 1) : 0);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -60,8 +73,8 @@ const SiteShell = ({ children }: SiteShellProps) => {
         }
       },
       {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
+        rootMargin: '-18% 0px -60% 0px',
+        threshold: [0.12, 0.3, 0.55],
       },
     );
 
@@ -84,160 +97,131 @@ const SiteShell = ({ children }: SiteShellProps) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const NavLinks = ({ variant }: { variant: 'desktop' | 'mobile' }) => (
-    <ul className={variant === 'desktop' ? 'space-y-4' : 'space-y-1 py-2'}>
-      {menuItems.map((item, index) => {
-        const isActive = activeSection === item.sectionId;
-        return (
-          <li key={item.sectionId}>
-            <button
-              type="button"
-              onClick={() => navigationLink(item.sectionId)}
-              className={`group flex w-full items-center gap-3 text-left transition ${
-                variant === 'desktop'
-                  ? 'py-0.5'
-                  : 'justify-end px-3 py-3'
-              }`}
-              aria-current={isActive ? 'true' : undefined}
-            >
-              {variant === 'desktop' && (
-                <span
-                  className={`nav-indicator h-px transition-all duration-300 ${
-                    isActive
-                      ? 'w-12 bg-[var(--text-primary)]'
-                      : 'w-6 bg-[var(--border-medium)] group-hover:w-10 group-hover:bg-[var(--text-muted)]'
-                  }`}
-                  aria-hidden="true"
-                />
-              )}
-              <span
-                className={`text-[12px] font-semibold uppercase tracking-[0.14em] transition ${
-                  isActive
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-subtle)] group-hover:text-[var(--text-secondary)]'
-                }`}
-              >
-                {variant === 'mobile' ? `${String(index + 1).padStart(2, '0')}. ${item.label}` : item.label}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  );
-
-  const Socials = ({ className = '' }: { className?: string }) => (
-    <div className={`flex items-center gap-4 text-[var(--text-subtle)] ${className}`}>
-      <Link
-        href="https://github.com/Nischal957905"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub"
-        className="transition hover:text-[var(--accent)]"
-      >
-        <BsGithub className="text-[20px]" />
-      </Link>
-      <Link
-        href="https://www.linkedin.com/in/nischal-tamang-072058240/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn"
-        className="transition hover:text-[var(--accent)]"
-      >
-        <FaLinkedin className="text-[20px]" />
-      </Link>
-      <button
-        type="button"
-        className="text-[16px] transition hover:text-[var(--accent)]"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      >
-        {theme === 'dark' ? <FiSun /> : <FiMoon />}
-      </button>
-    </div>
-  );
-
   return (
     <div className="site-shell min-h-[100svh] bg-[var(--surface-2)] text-[var(--text-primary)]">
-      {/* Mobile top bar */}
-      <header className="sticky top-0 z-50 flex items-center border-b border-[var(--border-soft)] bg-[var(--surface-2)]/90 px-5 py-4 backdrop-blur lg:hidden">
-        <button
-          type="button"
-          className="text-[15px] font-semibold tracking-tight"
-          onClick={() => navigationLink('home')}
+      <header className="sticky top-0 z-50 border-b border-[var(--border-soft)] bg-[var(--surface-2)]/90 backdrop-blur">
+        <div
+          className="scroll-progress absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--accent)] transition-transform duration-75 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
+
+        <div className="mx-auto flex max-w-3xl items-center gap-4 px-5 py-3.5 md:px-6">
+          <button
+            type="button"
+            onClick={() => navigationLink('home')}
+            className="shrink-0 text-[15px] font-semibold tracking-tight transition hover:text-[var(--accent)]"
+          >
+            Nischal Tamang
+          </button>
+
+          <nav className="ml-auto hidden items-center gap-5 md:flex" aria-label="Primary">
+            {menuItems.map((item) => {
+              const isActive = activeSection === item.sectionId;
+              return (
+                <button
+                  key={item.sectionId}
+                  type="button"
+                  onClick={() => navigationLink(item.sectionId)}
+                  className={`relative pb-0.5 text-[13px] font-medium transition ${
+                    isActive
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-subtle)] hover:text-[var(--text-secondary)]'
+                  }`}
+                  aria-current={isActive ? 'true' : undefined}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute inset-x-0 -bottom-0.5 h-px bg-[var(--accent)] transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-3 text-[var(--text-subtle)] md:ml-1">
+            <Link
+              href="https://github.com/Nischal957905"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="hidden transition hover:text-[var(--accent)] sm:inline-flex"
+            >
+              <BsGithub className="text-[17px]" />
+            </Link>
+            <Link
+              href="https://www.linkedin.com/in/nischal-tamang-072058240/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="hidden transition hover:text-[var(--accent)] sm:inline-flex"
+            >
+              <FaLinkedin className="text-[17px]" />
+            </Link>
+            <button
+              type="button"
+              className="transition hover:text-[var(--accent)]"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <FiSun className="text-[16px]" /> : <FiMoon className="text-[16px]" />}
+            </button>
+            <button
+              type="button"
+              className="relative flex h-8 w-8 items-center justify-center md:hidden"
+              onClick={() => setIsMenuOpen((current) => !current)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+            >
+              <RiMenu2Fill
+                className={`absolute text-[19px] transition duration-300 ${
+                  isMenuOpen ? 'scale-75 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
+                }`}
+              />
+              <AiOutlineCloseCircle
+                className={`absolute text-[20px] text-[var(--accent)] transition duration-300 ${
+                  isMenuOpen ? 'scale-100 rotate-0 opacity-100' : 'scale-75 -rotate-90 opacity-0'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        <nav
+          className={`overflow-hidden border-t border-[var(--border-soft)] transition-all duration-300 ease-out md:hidden ${
+            isMenuOpen ? 'max-h-72 opacity-100' : 'pointer-events-none max-h-0 opacity-0'
+          }`}
+          aria-label="Mobile"
         >
-          Nischal Tamang
-        </button>
-        <button
-          type="button"
-          className="ml-auto mr-2 flex h-8 w-8 items-center justify-center text-[var(--text-muted)] transition hover:text-[var(--accent)]"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-        >
-          {theme === 'dark' ? <FiSun /> : <FiMoon />}
-        </button>
-        <button
-          type="button"
-          className="relative flex h-8 w-8 items-center justify-center text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
-          onClick={() => setIsMenuOpen((current) => !current)}
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={isMenuOpen}
-        >
-          <RiMenu2Fill
-            className={`absolute text-[20px] transition duration-300 ${
-              isMenuOpen ? 'scale-75 rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'
-            }`}
-          />
-          <AiOutlineCloseCircle
-            className={`absolute text-[21px] text-[var(--accent)] transition duration-300 ${
-              isMenuOpen ? 'scale-100 rotate-0 opacity-100' : 'scale-75 -rotate-90 opacity-0'
-            }`}
-          />
-        </button>
+          <ul className="mx-auto max-w-3xl px-5 py-2">
+            {menuItems.map((item) => {
+              const isActive = activeSection === item.sectionId;
+              return (
+                <li key={item.sectionId}>
+                  <button
+                    type="button"
+                    onClick={() => navigationLink(item.sectionId)}
+                    className={`flex w-full items-center justify-between py-3 text-[14px] font-medium transition ${
+                      isActive ? 'text-[var(--accent)]' : 'text-[var(--text-secondary)]'
+                    }`}
+                    aria-current={isActive ? 'true' : undefined}
+                  >
+                    {item.label}
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
+                      {item.sectionId.slice(0, 3)}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </header>
 
-      <nav
-        className={`fixed inset-x-4 top-[68px] z-40 overflow-hidden border border-[var(--border-soft)] bg-[var(--overlay)] px-2 backdrop-blur transition-all duration-300 ease-out lg:hidden ${
-          isMenuOpen
-            ? 'max-h-[360px] translate-y-0 opacity-100'
-            : 'pointer-events-none max-h-0 -translate-y-2 opacity-0'
-        }`}
-      >
-        <NavLinks variant="mobile" />
-      </nav>
-
-      <div className="mx-auto grid w-full max-w-6xl lg:grid-cols-[minmax(260px,340px)_minmax(0,1fr)] lg:gap-10 lg:px-6 xl:gap-16">
-        {/* Desktop sticky identity + nav */}
-        <aside className="relative hidden lg:block">
-          <div className="sticky top-0 flex min-h-[100svh] flex-col py-16 pr-4">
-            <div>
-              <button
-                type="button"
-                onClick={() => navigationLink('home')}
-                className="text-left text-[clamp(2rem,3vw,2.75rem)] font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] transition hover:text-[var(--accent)]"
-              >
-                Nischal Tamang
-              </button>
-              <p className="pt-3 text-[16px] font-medium text-[var(--text-secondary)]">
-                Software Engineer &amp; UI Designer
-              </p>
-              <p className="max-w-[18rem] pt-3 text-[14px] leading-relaxed text-[var(--text-muted)]">
-                I build responsive web apps and clean interfaces focused on usability, performance, and clarity.
-              </p>
-            </div>
-
-            <nav className="pt-12" aria-label="Primary">
-              <NavLinks variant="desktop" />
-            </nav>
-
-            <div className="mt-auto pt-12">
-              <Socials />
-            </div>
-          </div>
-        </aside>
-
-        <main className="min-w-0">{children}</main>
-      </div>
+      <div className="mx-auto max-w-3xl">{children}</div>
     </div>
   );
 };
