@@ -125,6 +125,14 @@ body {
     filter: none;
 }
 
+:root[data-theme="dark"] .company-logo-kcal {
+    filter: brightness(1.08);
+}
+
+:root[data-theme="light"] .company-logo-kcal {
+    filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero-copy,
     .hero-kicker,
