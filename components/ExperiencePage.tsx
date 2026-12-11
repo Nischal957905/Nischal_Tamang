@@ -17,7 +17,7 @@ const experiences: ExperienceItem[] = [
     company: 'KCAL Kitchen Glasgow',
     period: 'July 2025 - Feb 2026',
     summary:
-      'Redesigned and rebuilt large parts of the kcalkitchen.co.uk site — layout, UI/UX, and core customer flows. Reworked checkout and click-and-collect ordering so customers could select meals, add to basket, and complete orders more reliably; updated menu and meal presentation across restaurant menus and prep-meal pages; and fixed bugs and misleading content that got in the way of browsing and placing orders.',
+      'Redesigned and redeveloped key sections of KCal Kitchen (kcalkitchen.co.uk), improving website layouts, UI/UX, and core customer journeys. Optimized checkout and click-and-collect workflows to make meal selection, basket management, and order completion more reliable. Refined menu and meal presentations across restaurant and prepared-meal pages, while resolving functional issues and correcting misleading content to improve the overall browsing and ordering experience.',
   },
   {
     role: 'Software Engineer Intern',
