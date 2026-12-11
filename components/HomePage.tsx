@@ -112,24 +112,24 @@ const HomePage = () => {
           </ul>
         </nav>
 
-        <div className="mt-10 flex items-center gap-8 text-[var(--text-subtle)] sm:gap-8">
+        <div className="mb-6 mt-10 flex items-center gap-5 pb-10 text-[var(--text-subtle)] md:mb-8 md:pb-14">
           <Link
             href="https://github.com/Nischal957905"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="touch-icon inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
+            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <FaGithub className="text-[22px]" aria-hidden="true" />
+            <FaGithub className="text-[20px]" aria-hidden="true" />
           </Link>
           <Link
             href="https://www.linkedin.com/in/nischal-tamang-072058240/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="touch-icon inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
+            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <FaLinkedin className="text-[22px]" aria-hidden="true" />
+            <FaLinkedin className="text-[20px]" aria-hidden="true" />
           </Link>
         </div>
       </div>
