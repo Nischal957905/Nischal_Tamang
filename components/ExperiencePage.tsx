@@ -13,8 +13,8 @@ const experiences: ExperienceItem[] = [
     company: 'KCAL Kitchen Glasgow',
     period: 'July 2025 - Feb 2026',
     highlights: [
-      'Redesigned and developed the restaurant website, fixing bugs, checkout errors, and misleading content.',
-      'Built client and customer features for online ordering, menu browsing, and inventory management.',
+      'Rebuilt the restaurant site and cleared checkout failures, bugs, and misleading content that blocked orders.',
+      'Shipped ordering, menu, and inventory features for both customers and kitchen staff.',
     ],
   },
   {
@@ -22,8 +22,8 @@ const experiences: ExperienceItem[] = [
     company: 'Buddha Tech',
     period: 'Jan 2023 - Jun 2023',
     highlights: [
-      'Developed and optimized a web-based inventory management system for Buddha Air.',
-      'Improved vehicle tracking speed, accuracy, usability, and operational workflow quality.',
+      'Built and tuned a web inventory system for Buddha Air so stock stayed accurate in daily use.',
+      'Made vehicle tracking faster and clearer, improving accuracy and day-to-day ops flow.',
     ],
   },
 ];
@@ -37,7 +37,7 @@ const ExperiencePage = () => {
         Experience
       </h2>
       <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
-        I have worked on production websites and operational systems, improving usability, reliability, and business workflows.
+        Production sites and ops tools — clearer UX, fewer breakages, smoother workflows.
       </p>
 
       <ol className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
