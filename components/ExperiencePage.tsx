@@ -54,37 +54,48 @@ const ExperiencePage = () => {
       <ol className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
         {experiences.map((item) => (
           <li key={`${item.company}-${item.role}-${item.period}`} className="py-7">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <div>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
-                    {item.role}
-                  </h3>
-                  {item.badge && (
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
-                      {item.badge}
-                    </span>
-                  )}
+            <details className="group">
+              <summary className="flex cursor-pointer list-none flex-col gap-2 outline-none marker:content-none [&::-webkit-details-marker]:hidden sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
+                      {item.role}
+                    </h3>
+                    {item.badge && (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="pt-1 text-[16px] font-medium text-[var(--accent)] md:text-[17px]">
+                    {item.company}
+                  </p>
                 </div>
-                <p className="pt-1 text-[16px] font-medium text-[var(--accent)] md:text-[17px]">
-                  {item.company}
-                </p>
-              </div>
-              <p className="shrink-0 font-mono text-[12px] tracking-[0.06em] text-[var(--text-subtle)] sm:text-right">
-                {item.period}
-              </p>
-            </div>
 
-            <ul className="mt-4 space-y-2">
-              {item.highlights.map((highlight) => (
-                <li
-                  key={highlight}
-                  className="text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]"
-                >
-                  {highlight}
-                </li>
-              ))}
-            </ul>
+                <div className="flex shrink-0 items-baseline gap-3 sm:justify-end">
+                  <p className="font-mono text-[12px] tracking-[0.06em] text-[var(--text-subtle)] sm:text-right">
+                    {item.period}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-[12px] text-[var(--text-subtle)] transition group-open:rotate-90"
+                  >
+                    ›
+                  </span>
+                </div>
+              </summary>
+
+              <ul className="mt-4 space-y-2">
+                {item.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]"
+                  >
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </li>
         ))}
       </ol>
