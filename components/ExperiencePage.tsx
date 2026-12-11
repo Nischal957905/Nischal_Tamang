@@ -33,8 +33,8 @@ const ExperiencePage = () => {
     <section id="experience" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
       <SectionMark index="02" label="Experience" className="pb-6" />
 
-      <h2 className="max-w-[16ch] text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
-        Real-world engineering experience.
+      <h2 className="text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        Experience
       </h2>
       <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
         I have worked on production websites and operational systems, improving usability, reliability, and business workflows.
