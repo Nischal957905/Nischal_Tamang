@@ -108,6 +108,23 @@ body {
     border-top: 1px solid var(--border-soft);
 }
 
+/* Logos served as <img>, so use filters for theme contrast */
+:root[data-theme="dark"] .school-logo-northampton {
+    filter: invert(1);
+}
+
+:root[data-theme="light"] .school-logo-northampton {
+    filter: none;
+}
+
+:root[data-theme="dark"] .school-logo-avila {
+    filter: brightness(1.35) saturate(0.9);
+}
+
+:root[data-theme="light"] .school-logo-avila {
+    filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero-copy,
     .hero-kicker,
