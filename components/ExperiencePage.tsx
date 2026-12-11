@@ -4,14 +4,16 @@ type ExperienceItem = {
   role: string;
   company: string;
   period: string;
+  badge?: string;
   highlights: string[];
 };
 
 const experiences: ExperienceItem[] = [
   {
-    role: 'Contract Frontend Developer',
-    company: 'Suresh Tamang Portfolio',
-    period: 'Sept 2026 - Dec 2026',
+    role: 'Developer',
+    company: 'Portfolio',
+    period: 'Oct 2026 - Nov 2026',
+    badge: 'Contract',
     highlights: [
       'Built a Next.js client site for artist Suresh Tamang with illustration galleries, lightbox viewing, and light/dark theme.',
       'Shipped a custom-domain portfolio with responsive layouts across illustrations, portraits, sketches, and animation.',
@@ -36,6 +38,7 @@ const experiences: ExperienceItem[] = [
     ],
   },
 ];
+
 const ExperiencePage = () => {
   return (
     <section id="experience" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
@@ -50,12 +53,19 @@ const ExperiencePage = () => {
 
       <ol className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
         {experiences.map((item) => (
-          <li key={`${item.company}-${item.role}`} className="py-7">
+          <li key={`${item.company}-${item.role}-${item.period}`} className="py-7">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <div>
-                <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
-                  {item.role}
-                </h3>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
+                    {item.role}
+                  </h3>
+                  {item.badge && (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
                 <p className="pt-1 text-[16px] font-medium text-[var(--accent)] md:text-[17px]">
                   {item.company}
                 </p>
