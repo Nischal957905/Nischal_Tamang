@@ -21,7 +21,7 @@ const ContactPage = () => {
         Send a message or connect through one of the platforms below.
       </p>
 
-      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
         <a
           href="mailto:nischalt80@gmail.com"
           className="touch-target inline-flex items-center bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
@@ -32,17 +32,17 @@ const ContactPage = () => {
           href="https://www.linkedin.com/in/nischal-tamang-072058240/"
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target inline-flex items-center gap-2 px-1 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+          className="touch-icon inline-flex min-h-11 items-center gap-2.5 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
         >
-          <FaLinkedin aria-hidden="true" /> LinkedIn
+          <FaLinkedin className="text-[18px]" aria-hidden="true" /> LinkedIn
         </Link>
         <Link
           href="https://github.com/Nischal957905"
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target inline-flex items-center gap-2 px-1 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+          className="touch-icon inline-flex min-h-11 items-center gap-2.5 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
         >
-          <FaGithub aria-hidden="true" /> GitHub
+          <FaGithub className="text-[18px]" aria-hidden="true" /> GitHub
         </Link>
       </div>
     </section>

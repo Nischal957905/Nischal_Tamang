@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BsGithub } from 'react-icons/bs';
-import { FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const jumps = [
   { label: 'About', sectionId: 'about' },
@@ -113,24 +112,24 @@ const HomePage = () => {
           </ul>
         </nav>
 
-        <div className="mt-10 flex items-center gap-2 text-[var(--text-subtle)]">
+        <div className="mt-10 flex items-center gap-5 text-[var(--text-subtle)]">
           <Link
             href="https://github.com/Nischal957905"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="touch-target inline-flex items-center justify-center transition hover:text-[var(--accent)]"
+            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <BsGithub className="text-[20px]" />
+            <FaGithub className="text-[20px]" aria-hidden="true" />
           </Link>
           <Link
             href="https://www.linkedin.com/in/nischal-tamang-072058240/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="touch-target inline-flex items-center justify-center transition hover:text-[var(--accent)]"
+            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <FaLinkedin className="text-[20px]" />
+            <FaLinkedin className="text-[20px]" aria-hidden="true" />
           </Link>
         </div>
       </div>

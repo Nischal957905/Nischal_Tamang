@@ -29,11 +29,17 @@ const AboutPage = () => {
         </p>
       </div>
 
-      <ul className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4 text-[22px] text-[var(--text-subtle)] md:gap-x-6 md:text-[24px]">
+      <ul className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-3 text-[var(--text-subtle)] sm:gap-x-4 md:gap-x-5">
         {tools.map((tool) => (
-          <li key={tool.label} className="inline-flex items-center" title={tool.label}>
+          <li
+            key={tool.label}
+            className="inline-flex h-10 w-10 items-center justify-center text-[22px] md:h-11 md:w-11 md:text-[24px]"
+            title={tool.label}
+          >
             <span className="sr-only">{tool.label}</span>
-            <span className="transition hover:text-[var(--text-secondary)]">{tool.icon}</span>
+            <span className="flex h-[1em] w-[1em] items-center justify-center leading-none transition hover:text-[var(--text-secondary)]">
+              {tool.icon}
+            </span>
           </li>
         ))}
       </ul>

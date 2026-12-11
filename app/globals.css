@@ -156,6 +156,12 @@ canvas {
     touch-action: manipulation;
 }
 
+/* Expands hit area without widening visual gaps between icons */
+.touch-icon {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
 /* Logos: theme contrast without waiting for hydrated data-theme */
 :root:not([data-theme="light"]) .school-logo-northampton,
 :root[data-theme="dark"] .school-logo-northampton {
