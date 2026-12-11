@@ -1,33 +1,14 @@
 import { ReactNode } from 'react';
-import { FaReact, FaNodeJs } from 'react-icons/fa';
-import {
-  SiBehance,
-  SiCanva,
-  SiExpress,
-  SiFigma,
-  SiNextdotjs,
-  SiTypescript,
-} from 'react-icons/si';
+import { FaJs, FaReact, FaNodeJs } from 'react-icons/fa';
+import { SiTypescript } from 'react-icons/si';
 import SectionMark from '@components/SectionMark';
 
 const tools: { label: string; icon: ReactNode }[] = [
+  { label: 'JavaScript', icon: <FaJs aria-hidden="true" /> },
   { label: 'React', icon: <FaReact aria-hidden="true" /> },
-  { label: 'Express', icon: <SiExpress aria-hidden="true" /> },
-  { label: 'Next.js', icon: <SiNextdotjs aria-hidden="true" /> },
-  { label: 'Node.js', icon: <FaNodeJs aria-hidden="true" /> },
   { label: 'TypeScript', icon: <SiTypescript aria-hidden="true" /> },
-  { label: 'Figma', icon: <SiFigma aria-hidden="true" /> },
-  { label: 'Behance', icon: <SiBehance aria-hidden="true" /> },
-  { label: 'Canva', icon: <SiCanva aria-hidden="true" /> },
-  {
-    label: 'Adobe XD',
-    icon: (
-      <span aria-hidden="true" className="text-[11px] font-bold tracking-tight">
-        Xd
-      </span>
-    ),
-  },
-];
+  { label: 'Node.js', icon: <FaNodeJs aria-hidden="true" /> },
+]
 
 const AboutPage = () => {
   return (
