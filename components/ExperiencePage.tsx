@@ -9,6 +9,15 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
+    role: 'Contract Frontend Developer',
+    company: 'Suresh Tamang Portfolio',
+    period: 'Sept 2026 - Dec 2026',
+    highlights: [
+      'Built a Next.js client site for artist Suresh Tamang with illustration galleries, lightbox viewing, and light/dark theme.',
+      'Shipped a custom-domain portfolio with responsive layouts across illustrations, portraits, sketches, and animation.',
+    ],
+  },
+  {
     role: 'Full Stack Software Engineer',
     company: 'KCAL Kitchen Glasgow',
     period: 'July 2025 - Feb 2026',
@@ -27,7 +36,6 @@ const experiences: ExperienceItem[] = [
     ],
   },
 ];
-
 const ExperiencePage = () => {
   return (
     <section id="experience" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
