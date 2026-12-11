@@ -8,6 +8,7 @@ import { FaLinkedin } from 'react-icons/fa';
 const jumps = [
   { label: 'About', sectionId: 'about' },
   { label: 'Experience', sectionId: 'experience' },
+  { label: 'Education', sectionId: 'education' },
   { label: 'Work', sectionId: 'work' },
   { label: 'Contact', sectionId: 'contact' },
 ];

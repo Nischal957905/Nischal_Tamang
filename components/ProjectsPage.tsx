@@ -57,7 +57,7 @@ const projects: ProjectItem[] = [
 const ProjectsPage = () => {
   return (
     <section id="work" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
-      <SectionMark index="03" label="Work" className="pb-6" />
+      <SectionMark index="04" label="Work" className="pb-6" />
 
       <h2 className="text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
         Work

@@ -5,7 +5,7 @@ import SectionMark from '@components/SectionMark';
 const ContactPage = () => {
   return (
     <section id="contact" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-24">
-      <SectionMark index="04" label="Contact" className="pb-6" />
+      <SectionMark index="05" label="Contact" className="pb-6" />
 
       <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] md:text-[14px]">
         Let&apos;s connect
