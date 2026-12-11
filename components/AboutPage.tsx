@@ -9,7 +9,7 @@ const tools: { label: string; icon: ReactNode }[] = [
   { label: 'TypeScript', icon: <SiTypescript aria-hidden="true" /> },
   { label: 'Node.js', icon: <FaNodeJs aria-hidden="true" /> },
   { label: 'Figma', icon: <SiFigma aria-hidden="true" /> },
-]
+];
 
 const AboutPage = () => {
   return (
@@ -22,10 +22,10 @@ const AboutPage = () => {
 
       <div className="mt-6 max-w-[40rem] space-y-5 text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
         <p>
-          I build front-end and back-end websites and applications. Over more than 6 years in software engineering, I have focused on seamless, usable products — working with Node alongside React, Next.js, and Express.
+          Over more than 6 years I have built front-end and back-end websites and apps — shipping usable products with JavaScript, TypeScript, React, and Node.
         </p>
         <p>
-          I also design user interfaces and experiences. Across more than 6 years of UI and UX work, I shape clear, attractive interfaces in Figma, with Adobe tools and Canva in the mix when the project needs them.
+          I also design interfaces and experiences in Figma, keeping engineering and UI work tightly connected.
         </p>
       </div>
 
