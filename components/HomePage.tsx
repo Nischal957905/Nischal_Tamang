@@ -37,23 +37,28 @@ const HomePage = () => {
   }, []);
 
   const scrollTo = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document
+      .getElementById(sectionId)
+      ?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-center px-5 py-20 md:px-6 md:py-24"
+      className="relative flex min-h-[100vh] min-h-[100svh] flex-col justify-center px-5 py-20 md:px-6 md:py-24"
     >
       <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="hero-copy">
+      <div className="hero-copy min-w-0">
         <p className="hero-kicker flex items-center gap-3 text-[13px] font-semibold tracking-[0.2em] text-[var(--accent)] md:text-[14px]">
-          <span className="inline-block h-px w-10 bg-[var(--accent)]" aria-hidden="true" />
+          <span className="inline-block h-px w-10 shrink-0 bg-[var(--accent)]" aria-hidden="true" />
           Software &amp; design
         </p>
 
-        <h1 className="max-w-[12ch] pt-6 text-[clamp(3.6rem,14vw,6.25rem)] font-bold leading-[0.9] tracking-[-0.04em]">
+        <h1 className="max-w-[12ch] break-words pt-6 text-[clamp(2.75rem,12vw,6.25rem)] font-bold leading-[0.92] tracking-[-0.04em]">
           Nischal Tamang
         </h1>
 
@@ -69,14 +74,14 @@ const HomePage = () => {
           <button
             type="button"
             onClick={() => scrollTo('work')}
-            className="bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
+            className="touch-target bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
           >
             View Work
           </button>
           <button
             type="button"
             onClick={() => scrollTo('contact')}
-            className="text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+            className="touch-target px-1 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
           >
             Contact
           </button>
@@ -90,13 +95,13 @@ const HomePage = () => {
           <p className="pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-subtle)]">
             On this page
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {jumps.map((item, index) => (
               <li key={item.sectionId}>
                 <button
                   type="button"
                   onClick={() => scrollTo(item.sectionId)}
-                  className="group inline-flex items-baseline gap-2 text-[15px] text-[var(--text-secondary)] transition hover:text-[var(--accent)] md:text-[16px]"
+                  className="touch-target group inline-flex items-center gap-2 px-1 text-[15px] text-[var(--text-secondary)] transition hover:text-[var(--accent)] md:text-[16px]"
                 >
                   <span className="font-mono text-[11px] text-[var(--text-subtle)] group-hover:text-[var(--accent)]">
                     {String(index + 1).padStart(2, '0')}
@@ -108,13 +113,13 @@ const HomePage = () => {
           </ul>
         </nav>
 
-        <div className="mt-10 flex items-center gap-4 text-[var(--text-subtle)]">
+        <div className="mt-10 flex items-center gap-2 text-[var(--text-subtle)]">
           <Link
             href="https://github.com/Nischal957905"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="transition hover:text-[var(--accent)]"
+            className="touch-target inline-flex items-center justify-center transition hover:text-[var(--accent)]"
           >
             <BsGithub className="text-[20px]" />
           </Link>
@@ -123,7 +128,7 @@ const HomePage = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="transition hover:text-[var(--accent)]"
+            className="touch-target inline-flex items-center justify-center transition hover:text-[var(--accent)]"
           >
             <FaLinkedin className="text-[20px]" />
           </Link>

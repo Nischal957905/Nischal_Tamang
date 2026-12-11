@@ -22,29 +22,27 @@ const ContactPage = () => {
       </p>
 
       <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Link
-          href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=nischalt80@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
+        <a
+          href="mailto:nischalt80@gmail.com"
+          className="touch-target inline-flex items-center bg-[var(--accent)] px-6 py-3 text-[15px] font-semibold text-white transition hover:opacity-90"
         >
           Email Me
-        </Link>
+        </a>
         <Link
           href="https://www.linkedin.com/in/nischal-tamang-072058240/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+          className="touch-target inline-flex items-center gap-2 px-1 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
         >
-          <FaLinkedin /> LinkedIn
+          <FaLinkedin aria-hidden="true" /> LinkedIn
         </Link>
         <Link
           href="https://github.com/Nischal957905"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+          className="touch-target inline-flex items-center gap-2 px-1 text-[16px] font-medium text-[var(--text-muted)] transition hover:text-[var(--accent)]"
         >
-          <FaGithub /> GitHub
+          <FaGithub aria-hidden="true" /> GitHub
         </Link>
       </div>
     </section>

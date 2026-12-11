@@ -55,14 +55,14 @@ const ExperienceRow = ({
   const buttonId = useId();
 
   return (
-    <li className="py-7">
+    <li className="py-5 sm:py-7">
       <button
         id={buttonId}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onToggle}
-        className="flex w-full cursor-pointer flex-col gap-2 text-left sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        className="touch-target flex w-full cursor-pointer flex-col gap-2 py-1 text-left sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -80,14 +80,14 @@ const ExperienceRow = ({
           </p>
         </div>
 
-        <div className="flex shrink-0 items-baseline gap-3 sm:justify-end">
+        <div className="flex shrink-0 items-center gap-3 sm:justify-end">
           <p className="font-mono text-[12px] tracking-[0.06em] text-[var(--text-subtle)] sm:text-right">
             {item.period}
           </p>
           <span
             aria-hidden="true"
-            className={`font-mono text-[12px] text-[var(--text-subtle)] transition-transform duration-300 ease-out ${
-              open ? 'rotate-90' : 'rotate-0'
+            className={`exp-chevron font-mono text-[12px] text-[var(--text-subtle)] ${
+              open ? 'is-open' : ''
             }`}
           >
             ›
@@ -99,15 +99,10 @@ const ExperienceRow = ({
         id={panelId}
         role="region"
         aria-labelledby={buttonId}
-        className="grid transition-[grid-template-rows] duration-300 ease-out"
-        style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
+        className={`exp-panel ${open ? 'is-open' : ''}`}
       >
-        <div className="overflow-hidden">
-          <ul
-            className={`mt-4 space-y-2 transition-opacity duration-300 ease-out ${
-              open ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
+        <div className="exp-panel-inner">
+          <ul className="exp-panel-list space-y-2" aria-hidden={!open}>
             {item.highlights.map((highlight) => (
               <li
                 key={highlight}

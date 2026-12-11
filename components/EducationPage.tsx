@@ -34,6 +34,7 @@ const EducationPage = () => {
                 alt={`${item.school} logo`}
                 width={40}
                 height={40}
+                sizes="40px"
                 className={`h-8 w-8 object-contain md:h-9 md:w-9 ${item.logoClass}`}
               />
             </div>

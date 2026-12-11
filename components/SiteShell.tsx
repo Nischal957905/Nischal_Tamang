@@ -15,29 +15,31 @@ const SiteShell = ({ children }: SiteShellProps) => {
     const nextTheme = savedTheme === 'light' ? 'light' : 'dark';
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.style.colorScheme = nextTheme;
   }, []);
 
   const toggleTheme = () => {
     setTheme((current) => {
       const nextTheme = current === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = nextTheme;
+      document.documentElement.style.colorScheme = nextTheme;
       window.localStorage.setItem('theme', nextTheme);
       return nextTheme;
     });
   };
 
   return (
-    <div className="site-shell relative min-h-[100svh] bg-[var(--surface-2)] text-[var(--text-primary)]">
+    <div className="site-shell relative bg-[var(--surface-2)] text-[var(--text-primary)]">
       <button
         type="button"
         onClick={toggleTheme}
-        className="theme-chip absolute right-5 top-5 z-20 flex h-9 w-9 items-center justify-center text-[var(--text-subtle)] transition hover:text-[var(--accent)] md:right-6 md:top-6"
+        className="theme-chip touch-target absolute right-[max(1.25rem,env(safe-area-inset-right))] top-[max(1.25rem,env(safe-area-inset-top))] z-20 flex items-center justify-center text-[var(--text-subtle)] transition hover:text-[var(--accent)] md:right-6 md:top-6"
         aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       >
-        {theme === 'dark' ? <FiSun className="text-[17px]" /> : <FiMoon className="text-[17px]" />}
+        {theme === 'dark' ? <FiSun className="text-[18px]" /> : <FiMoon className="text-[18px]" />}
       </button>
 
-      <div className="mx-auto max-w-3xl">{children}</div>
+      <div className="mx-auto w-full max-w-3xl min-w-0 px-0">{children}</div>
     </div>
   );
 };

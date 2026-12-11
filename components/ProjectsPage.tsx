@@ -57,7 +57,9 @@ const projects: ProjectItem[] = [
     tags: ['Portfolio', 'Figma', 'UI Design'],
     image: '/assets/images/fig1.png',
   },
-];const ProjectsPage = () => {
+];
+
+const ProjectsPage = () => {
   return (
     <section id="work" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
       <SectionMark index="04" label="Work" className="pb-6" />
@@ -67,21 +69,23 @@ const projects: ProjectItem[] = [
       </h2>
 
       <ul className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <li key={project.title} className="py-7">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+            <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
               <Link
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden border border-[var(--border-soft)] bg-[var(--surface-1)] sm:w-44 md:w-52"
+                className="relative block aspect-[16/10] w-full max-w-full shrink-0 overflow-hidden border border-[var(--border-soft)] bg-[var(--surface-1)] sm:w-44 md:w-52"
               >
                 <Image
                   src={project.image}
                   alt={`${project.title} preview`}
                   fill
-                  sizes="(min-width: 640px) 208px, 100vw"
-                  className="object-cover object-center transition duration-300 hover:opacity-90"
+                  sizes="(min-width: 768px) 208px, (min-width: 640px) 176px, 100vw"
+                  quality={85}
+                  priority={index === 0}
+                  className="object-cover object-top transition duration-300 hover:opacity-90"
                 />
               </Link>
 
@@ -111,7 +115,7 @@ const projects: ProjectItem[] = [
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
+                    className="touch-target inline-flex items-center text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
                   >
                     {project.hrefLabel}
                   </Link>
@@ -120,7 +124,7 @@ const projects: ProjectItem[] = [
                       href={project.repoHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
+                      className="touch-target inline-flex items-center text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
                     >
                       {project.repoLabel || 'View on GitHub'}
                     </Link>

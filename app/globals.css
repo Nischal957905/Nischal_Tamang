@@ -41,18 +41,56 @@ html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    html {
+        overflow-x: hidden;
+    }
 }
 
 body {
     @apply font-space_grotesk;
     margin: 0;
     min-width: 320px;
+    max-width: 100%;
+    overflow-x: clip;
     background: var(--surface-2);
     color: var(--text-primary);
     font-synthesis: none;
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@supports not (overflow: clip) {
+    body {
+        overflow-x: hidden;
+    }
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+.site-shell {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+    .site-shell {
+        overflow-x: hidden;
+    }
 }
 
 .hero-atmosphere {
@@ -102,13 +140,24 @@ body {
 
 .theme-chip {
     background: transparent;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .doc-section {
     border-top: 1px solid var(--border-soft);
+    overflow-wrap: anywhere;
 }
 
-/* Logos served as <img>, so use filters for theme contrast */
+.touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Logos: theme contrast without waiting for hydrated data-theme */
+:root:not([data-theme="light"]) .school-logo-northampton,
 :root[data-theme="dark"] .school-logo-northampton {
     filter: invert(1);
 }
@@ -117,6 +166,7 @@ body {
     filter: none;
 }
 
+:root:not([data-theme="light"]) .school-logo-avila,
 :root[data-theme="dark"] .school-logo-avila {
     filter: brightness(1.35) saturate(0.9);
 }
@@ -125,14 +175,90 @@ body {
     filter: none;
 }
 
+/* Experience expand: grid 0fr/1fr with max-height fallback for older engines */
+.exp-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-panel.is-open {
+    grid-template-rows: 1fr;
+}
+
+.exp-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.exp-panel-list {
+    margin-top: 1rem;
+    opacity: 0;
+    transition: opacity 280ms ease-out;
+}
+
+.exp-panel.is-open .exp-panel-list {
+    opacity: 1;
+}
+
+.exp-chevron {
+    display: inline-block;
+    transition: transform 280ms ease-out;
+    transform: rotate(0deg);
+}
+
+.exp-chevron.is-open {
+    transform: rotate(90deg);
+}
+
+@supports not (grid-template-rows: 0fr) {
+    .exp-panel {
+        display: block;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 320ms ease;
+    }
+
+    .exp-panel.is-open {
+        max-height: 32rem;
+    }
+
+    .exp-panel-inner {
+        overflow: visible;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     .hero-copy,
     .hero-kicker,
-    .hero-toc {
-        animation: none;
+    .hero-toc,
+    .hero-scroll-dot,
+    .exp-panel,
+    .exp-panel-list,
+    .exp-chevron {
+        animation: none !important;
         transition: none !important;
     }
+
+    .exp-panel:not(.is-open) .exp-panel-list {
+        opacity: 0;
+    }
+
+    .exp-panel.is-open .exp-panel-list {
+        opacity: 1;
+    }
+}
+
+button,
+input,
+textarea,
+select,
+a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 button,
