@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { FaJs, FaReact, FaNodeJs } from 'react-icons/fa';
-import { SiTypescript } from 'react-icons/si';
+import { SiFigma, SiTypescript } from 'react-icons/si';
 import SectionMark from '@components/SectionMark';
 
 const tools: { label: string; icon: ReactNode }[] = [
@@ -8,6 +8,7 @@ const tools: { label: string; icon: ReactNode }[] = [
   { label: 'React', icon: <FaReact aria-hidden="true" /> },
   { label: 'TypeScript', icon: <SiTypescript aria-hidden="true" /> },
   { label: 'Node.js', icon: <FaNodeJs aria-hidden="true" /> },
+  { label: 'Figma', icon: <SiFigma aria-hidden="true" /> },
 ]
 
 const AboutPage = () => {
