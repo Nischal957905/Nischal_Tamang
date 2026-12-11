@@ -10,8 +10,8 @@ const ContactPage = () => {
       <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] md:text-[14px]">
         Let&apos;s connect
       </p>
-      <h2 className="max-w-[12ch] pt-3 text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
-        Contact Me
+      <h2 className="pt-3 text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        Contact
       </h2>
 
       <p className="mt-5 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-[18px]">

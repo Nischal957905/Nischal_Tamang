@@ -16,8 +16,8 @@ const AboutPage = () => {
     <section id="about" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
       <SectionMark index="01" label="About" className="pb-6" />
 
-      <h2 className="max-w-[18ch] text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
-        Full-stack engineering and interface design.
+      <h2 className="text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        About
       </h2>
 
       <div className="mt-6 max-w-[40rem] space-y-5 text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
