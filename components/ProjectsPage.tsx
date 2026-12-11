@@ -47,8 +47,17 @@ const projects: ProjectItem[] = [
     tags: ['Portfolio', 'Figma', 'UI Design'],
     image: '/assets/images/fig1.png',
   },
+  {
+    title: 'Washing Center UI',
+    summary:
+      'Client UI in Figma for the washing center brand — layout, components, and responsive frames.',
+    kind: 'Design',
+    href: 'https://www.figma.com/file/Ld13tQSgjZZ9y1wyfwwL5f/Washing-Center-Design?type=design&node-id=0%3A1&mode=design&t=WcqA0tBKhoG9wxLS-1',
+    hrefLabel: 'Open in Figma',
+    tags: ['Client Work', 'Figma', 'Responsive'],
+    image: '/assets/images/fig2.webp',
+  },
 ];
-
 const ProjectsPage = () => {
   return (
     <section id="work" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
