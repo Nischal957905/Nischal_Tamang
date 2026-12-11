@@ -22,10 +22,10 @@ const AboutPage = () => {
 
       <div className="mt-6 max-w-[40rem] space-y-5 text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
         <p>
-          Over more than 6 years I have built front-end and back-end websites and apps — shipping usable products with JavaScript, TypeScript, React, and Node.
+          I&apos;m a software engineer and UI designer who likes turning messy product problems into clear interfaces and reliable apps — from restaurant ordering flows at KCAL Kitchen to inventory systems at Buddha Tech.
         </p>
         <p>
-          I also design interfaces and experiences in Figma, keeping engineering and UI work tightly connected.
+          My strength is working across the stack and the screen: JavaScript, TypeScript, React, and Node on the build side, Figma when the UI needs to lead. I care about usability, performance, and visual clarity, and I&apos;m looking for freelance, collaboration, and full-time engineering work where that mix matters.
         </p>
       </div>
 
