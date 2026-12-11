@@ -8,6 +8,8 @@ type ProjectItem = {
   kind: 'Build' | 'Design';
   href: string;
   hrefLabel: string;
+  repoHref?: string;
+  repoLabel?: string;
   tags: string[];
   image: string;
 };
@@ -24,14 +26,16 @@ const projects: ProjectItem[] = [
     image: '/assets/images/recommendation-system.png',
   },
   {
-    title: 'Washing Center Website',
+    title: 'Ai Face Attendance',
     summary:
-      'Next.js business site for a washing center — services, story, and a clearer path for new customers.',
+      'Browser demo that enrolls faces via webcam, matches them in-page with face-api, and logs daily check-ins in localStorage — camera required, no backend.',
     kind: 'Build',
-    href: 'https://aanand-washing-center.vercel.app/',
-    hrefLabel: 'Visit live site',
-    tags: ['Next.js', 'Business Site', 'Responsive'],
-    image: '/assets/images/dev2.webp',
+    href: 'https://ai-face-attendance-two.vercel.app/',
+    hrefLabel: 'Visit live demo',
+    repoHref: 'https://github.com/Nischal957905/Ai_Face_Attendance',
+    repoLabel: 'View on GitHub',
+    tags: ['React', 'face-api', 'Webcam'],
+    image: '/assets/images/ai-face-attendance.png',
   },
   {
     title: 'Portfolio Web UI',
@@ -42,16 +46,6 @@ const projects: ProjectItem[] = [
     hrefLabel: 'Open in Figma',
     tags: ['Portfolio', 'Figma', 'UI Design'],
     image: '/assets/images/fig1.png',
-  },
-  {
-    title: 'Washing Center UI',
-    summary:
-      'Client UI in Figma for the washing center brand — layout, components, and responsive frames.',
-    kind: 'Design',
-    href: 'https://www.figma.com/file/Ld13tQSgjZZ9y1wyfwwL5f/Washing-Center-Design?type=design&node-id=0%3A1&mode=design&t=WcqA0tBKhoG9wxLS-1',
-    hrefLabel: 'Open in Figma',
-    tags: ['Client Work', 'Figma', 'Responsive'],
-    image: '/assets/images/fig2.webp',
   },
 ];
 
@@ -113,6 +107,16 @@ const ProjectsPage = () => {
                   >
                     {project.hrefLabel}
                   </Link>
+                  {project.repoHref && (
+                    <Link
+                      href={project.repoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
+                    >
+                      {project.repoLabel || 'View on GitHub'}
+                    </Link>
+                  )}
                   <span className="text-[13px] text-[var(--text-subtle)] md:text-[14px]">
                     {project.tags.join(' · ')}
                   </span>
