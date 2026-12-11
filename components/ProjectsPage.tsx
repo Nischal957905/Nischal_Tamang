@@ -18,10 +18,10 @@ const projects: ProjectItem[] = [
     summary:
       'MERN app that recommends consultancies across Nepal and lets users compare institutions side by side.',
     kind: 'Build',
-    href: 'https://github.com/Nischal957905/Recomendation_Comparison_System',
-    hrefLabel: 'View on GitHub',
+    href: 'https://glittering-pie-44eedd.netlify.app/',
+    hrefLabel: 'Visit live site',
     tags: ['MERN', 'Recommendation', 'Full Stack'],
-    image: '/assets/images/dev1.webp',
+    image: '/assets/images/recommendation-system.png',
   },
   {
     title: 'Washing Center Website',
