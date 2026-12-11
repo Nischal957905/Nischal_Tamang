@@ -1,56 +1,57 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import SectionMark from '@components/SectionMark';
 
 type ProjectItem = {
   title: string;
-  intro: string;
-  outro: string;
+  summary: string;
   kind: 'Build' | 'Design';
   href: string;
   hrefLabel: string;
   tags: string[];
+  image: string;
 };
 
 const projects: ProjectItem[] = [
   {
     title: 'Recommendation System',
-    intro: 'Fully responsive and functional full stack system built on top of MERN stack.',
-    outro:
-      'System allowing users to gain recommendation of consultancies all over Nepal as well as compare the desired institutions to find the one best fit for them.',
+    summary:
+      'MERN app that recommends consultancies across Nepal and lets users compare institutions side by side.',
     kind: 'Build',
     href: 'https://github.com/Nischal957905/Recomendation_Comparison_System',
     hrefLabel: 'View on GitHub',
     tags: ['MERN', 'Recommendation', 'Full Stack'],
+    image: '/assets/images/dev1.webp',
   },
   {
     title: 'Washing Center Website',
-    intro: 'Fully responsive and functional full stack system built on top of NEXT.js.',
-    outro:
-      'Front-end as well as backend design for the owners of washing center to relay their services and stories to their customers, and a mean for them to attract new customers.',
+    summary:
+      'Next.js business site for a washing center — services, story, and a clearer path for new customers.',
     kind: 'Build',
     href: 'https://aanand-washing-center.vercel.app/',
     hrefLabel: 'Visit live site',
     tags: ['Next.js', 'Business Site', 'Responsive'],
+    image: '/assets/images/dev2.webp',
   },
   {
     title: 'Portfolio Web UI',
-    intro: 'Fully responsive and highly attractive design for the website project.',
-    outro:
-      'Personal portfolio design elevating user experience and relaying user skills up to the point. Tools like Figma, Canva, Adobe and others have been used.',
+    summary:
+      'Figma portfolio UI focused on clear hierarchy and presenting skills without clutter.',
     kind: 'Design',
     href: 'https://www.figma.com/design/a4l4ZzEtPWG4LT46YCC9va/Artist--Portfolio?node-id=0-1&p=f&t=vKnC2MIttCzFroV6-0',
     hrefLabel: 'Open in Figma',
     tags: ['Portfolio', 'Figma', 'UI Design'],
+    image: '/assets/images/fig1.webp',
   },
   {
     title: 'Washing Center UI',
-    intro: 'Fully responsive and highly attractive design for the website of the client.',
-    outro:
-      'Elegant and Classic design with the help of tools like Figma, Canva, Adobe and much more.',
+    summary:
+      'Client UI in Figma for the washing center brand — layout, components, and responsive frames.',
     kind: 'Design',
     href: 'https://www.figma.com/file/Ld13tQSgjZZ9y1wyfwwL5f/Washing-Center-Design?type=design&node-id=0%3A1&mode=design&t=WcqA0tBKhoG9wxLS-1',
     hrefLabel: 'Open in Figma',
     tags: ['Client Work', 'Figma', 'Responsive'],
+    image: '/assets/images/fig2.webp',
   },
 ];
 
@@ -66,41 +67,57 @@ const ProjectsPage = () => {
       <ul className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
         {projects.map((project) => (
           <li key={project.title} className="py-7">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
-                <Link
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-[var(--accent)]"
-                >
-                  {project.title}
-                </Link>
-              </h3>
-              <span className="font-mono text-[11px] tracking-[0.12em] text-[var(--text-subtle)]">
-                {project.kind}
-              </span>
-            </div>
-
-            <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-secondary)] md:text-[17px]">
-              {project.intro}
-            </p>
-            <p className="mt-2 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]">
-              {project.outro}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
               <Link
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
+                className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden border border-[var(--border-soft)] bg-[var(--surface-1)] sm:w-44 md:w-52"
               >
-                {project.hrefLabel}
+                <Image
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  fill
+                  sizes="(min-width: 640px) 208px, 100vw"
+                  className="object-cover object-center transition duration-300 hover:opacity-90"
+                />
               </Link>
-              <span className="text-[13px] text-[var(--text-subtle)] md:text-[14px]">
-                {project.tags.join(' · ')}
-              </span>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
+                    <Link
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition hover:text-[var(--accent)]"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <span className="font-mono text-[11px] tracking-[0.12em] text-[var(--text-subtle)]">
+                    {project.kind}
+                  </span>
+                </div>
+
+                <p className="mt-3 max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]">
+                  {project.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Link
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14px] font-semibold text-[var(--accent)] transition hover:opacity-80 md:text-[15px]"
+                  >
+                    {project.hrefLabel}
+                  </Link>
+                  <span className="text-[13px] text-[var(--text-subtle)] md:text-[14px]">
+                    {project.tags.join(' · ')}
+                  </span>
+                </div>
+              </div>
             </div>
           </li>
         ))}
