@@ -112,7 +112,7 @@ const HomePage = () => {
           </ul>
         </nav>
 
-        <div className="mt-10 flex items-center gap-5 pb-2 text-[var(--text-subtle)] md:pb-3">
+        <div className="mt-10 flex items-center gap-5 pb-1 text-[var(--text-subtle)] md:mb-8 md:pb-14">
           <Link
             href="https://github.com/Nischal957905"
             target="_blank"
