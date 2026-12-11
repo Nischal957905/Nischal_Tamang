@@ -38,6 +38,16 @@ const projects: ProjectItem[] = [
     image: '/assets/images/ai-face-attendance.png',
   },
   {
+    title: 'Suresh Tamang Portfolio',
+    summary:
+      'Client site built for artist Suresh Tamang — Next.js galleries, lightbox, and light/dark theme on a custom domain.',
+    kind: 'Build',
+    href: 'https://tamangsuresh.com/',
+    hrefLabel: 'Visit live site',
+    tags: ['Next.js', 'Client Work', 'Gallery'],
+    image: '/assets/images/suresh-portfolio.png',
+  },
+  {
     title: 'Portfolio Web UI',
     summary:
       'Figma portfolio UI focused on clear hierarchy and presenting skills without clutter.',
