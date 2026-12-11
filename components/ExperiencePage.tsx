@@ -17,8 +17,10 @@ const experiences: ExperienceItem[] = [
     company: 'KCAL Kitchen Glasgow',
     period: 'July 2025 - Feb 2026',
     highlights: [
-      'Rebuilt the restaurant site and cleared checkout failures, bugs, and misleading content that blocked orders.',
-      'Shipped ordering, menu, and inventory features for both customers and kitchen staff.',
+      'Redesigned and rebuilt large parts of the kcalkitchen.co.uk site — layout, UI/UX, and core customer flows.',
+      'Reworked checkout and click-and-collect ordering so customers could select meals, add to basket, and complete orders more reliably.',
+      'Updated menu and meal presentation across restaurant menus and prep-meal ordering pages.',
+      'Fixed bugs and misleading content across the site that got in the way of browsing and placing orders.',
     ],
   },
   {
