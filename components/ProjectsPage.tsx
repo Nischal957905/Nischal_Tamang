@@ -41,7 +41,7 @@ const projects: ProjectItem[] = [
     href: 'https://www.figma.com/design/a4l4ZzEtPWG4LT46YCC9va/Artist--Portfolio?node-id=0-1&p=f&t=vKnC2MIttCzFroV6-0',
     hrefLabel: 'Open in Figma',
     tags: ['Portfolio', 'Figma', 'UI Design'],
-    image: '/assets/images/fig1.webp',
+    image: '/assets/images/fig1.png',
   },
   {
     title: 'Washing Center UI',
