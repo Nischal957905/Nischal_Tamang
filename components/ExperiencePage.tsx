@@ -8,7 +8,7 @@ type ExperienceItem = {
   company: string;
   period: string;
   badge?: string;
-  highlights: string[];
+  summary: string;
 };
 
 const experiences: ExperienceItem[] = [
@@ -16,33 +16,23 @@ const experiences: ExperienceItem[] = [
     role: 'Full Stack Software Engineer',
     company: 'KCAL Kitchen Glasgow',
     period: 'July 2025 - Feb 2026',
-    highlights: [
-      'Redesigned and rebuilt large parts of the kcalkitchen.co.uk site — layout, UI/UX, and core customer flows.',
-      'Reworked checkout and click-and-collect ordering so customers could select meals, add to basket, and complete orders more reliably.',
-      'Updated menu and meal presentation across restaurant menus and prep-meal ordering pages.',
-      'Fixed bugs and misleading content across the site that got in the way of browsing and placing orders.',
-    ],
+    summary:
+      'Redesigned and rebuilt large parts of the kcalkitchen.co.uk site — layout, UI/UX, and core customer flows. Reworked checkout and click-and-collect ordering so customers could select meals, add to basket, and complete orders more reliably; updated menu and meal presentation across restaurant menus and prep-meal pages; and fixed bugs and misleading content that got in the way of browsing and placing orders.',
   },
   {
     role: 'Software Engineer Intern',
     company: 'Buddha Tech',
     period: 'Jan 2023 - Jun 2023',
-    highlights: [
-      'Worked on a legacy web inventory system used by airline Buddha Air for day-to-day stock and operations.',
-      'Helped improve and organize the existing codebase so features were easier to extend and maintain.',
-      'Built and updated inventory workflows across vehicle inventory, stocks, billing, and orders.',
-      'Supported staff-facing flows including staff records, pickup, and drop-off tied into the same inventory system.',
-    ],
+    summary:
+      'Worked on a legacy web inventory system used by airline Buddha Air for day-to-day stock and operations. Helped improve and organize the existing codebase so features were easier to extend and maintain, built and updated workflows across vehicle inventory, stocks, billing, and orders, and supported staff-facing flows including staff records, pickup, and drop-off tied into the same system.',
   },
   {
     role: 'Developer',
     company: 'Portfolio',
     period: 'Oct 2026 - Nov 2026',
     badge: 'Contract',
-    highlights: [
-      'Built a Next.js client site for artist Suresh Tamang with illustration galleries, lightbox viewing, and light/dark theme.',
-      'Shipped a custom-domain portfolio with responsive layouts across illustrations, portraits, sketches, and animation.',
-    ],
+    summary:
+      'Built a Next.js client site for artist Suresh Tamang with illustration galleries, lightbox viewing, and light/dark theme, shipped on a custom domain with responsive layouts across illustrations, portraits, sketches, and animation.',
   },
 ];
 
@@ -106,16 +96,12 @@ const ExperienceRow = ({
         className={`exp-panel ${open ? 'is-open' : ''}`}
       >
         <div className="exp-panel-inner">
-          <ul className="exp-panel-list space-y-2" aria-hidden={!open}>
-            {item.highlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]"
-              >
-                {highlight}
-              </li>
-            ))}
-          </ul>
+          <p
+            className="exp-panel-list max-w-[40rem] text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]"
+            aria-hidden={!open}
+          >
+            {item.summary}
+          </p>
         </div>
       </div>
     </li>
