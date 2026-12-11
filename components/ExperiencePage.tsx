@@ -1,80 +1,153 @@
-import { ReactNode } from "react";
-import { FiBriefcase, FiCode } from "react-icons/fi";
+'use client';
+
+import { useId, useState } from 'react';
+import SectionMark from '@components/SectionMark';
 
 type ExperienceItem = {
   role: string;
   company: string;
   period: string;
+  badge?: string;
   highlights: string[];
-  icon: ReactNode;
 };
 
 const experiences: ExperienceItem[] = [
   {
-    role: "Full Stack Software Engineer",
-    company: "KCAL Kitchen Glasgow",
-    period: "July 2025 - Current",
+    role: 'Full Stack Software Engineer',
+    company: 'KCAL Kitchen Glasgow',
+    period: 'July 2025 - Feb 2026',
     highlights: [
-      "Redesigned and developed the restaurant website, fixing bugs, checkout errors, and misleading content.",
-      "Built client and customer features for online ordering, menu browsing, and inventory management.",
+      'Rebuilt the restaurant site and cleared checkout failures, bugs, and misleading content that blocked orders.',
+      'Shipped ordering, menu, and inventory features for both customers and kitchen staff.',
     ],
-    icon: <FiCode />,
   },
   {
-    role: "Software Engineer Intern",
-    company: "Buddha Tech",
-    period: "Jan 2023 - Jun 2023",
+    role: 'Software Engineer Intern',
+    company: 'Buddha Tech',
+    period: 'Jan 2023 - Jun 2023',
     highlights: [
-      "Developed and optimized a web-based inventory management system for Buddha Air.",
-      "Improved vehicle tracking speed, accuracy, usability, and operational workflow quality.",
+      'Built and tuned a web inventory system for Buddha Air so stock stayed accurate in daily use.',
+      'Made vehicle tracking faster and clearer, improving accuracy and day-to-day ops flow.',
     ],
-    icon: <FiBriefcase />,
+  },
+  {
+    role: 'Developer',
+    company: 'Portfolio',
+    period: 'Oct 2026 - Nov 2026',
+    badge: 'Contract',
+    highlights: [
+      'Built a Next.js client site for artist Suresh Tamang with illustration galleries, lightbox viewing, and light/dark theme.',
+      'Shipped a custom-domain portfolio with responsive layouts across illustrations, portraits, sketches, and animation.',
+    ],
   },
 ];
 
-const ExperiencePage = () => {
-  return (
-    <section id="experience" className="bg-[var(--surface-1)] px-5 py-10 text-[var(--text-primary)] md:py-14 2xl:py-20">
-      <div className="mx-auto w-full max-w-5xl">
-        <div className="grid gap-6 border-t border-[var(--border-soft)] pt-5 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
-          <div>
-            <p className="text-[14px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)] 2xl:text-[18px]">Experience</p>
-            <h1 className="max-w-md pb-4 pt-3 text-[28px] font-semibold leading-tight md:text-[36px] 2xl:text-[48px]">
-              Real-world engineering experience.
-            </h1>
-            <p className="max-w-md text-[14px] font-normal leading-relaxed text-[var(--text-muted)] 2xl:text-[20px]">
-              I have worked on production websites and operational systems, improving usability, reliability, and business workflows.
-            </p>
-          </div>
+const ExperienceRow = ({
+  item,
+  open,
+  onToggle,
+}: {
+  item: ExperienceItem;
+  open: boolean;
+  onToggle: () => void;
+}) => {
+  const panelId = useId();
+  const buttonId = useId();
 
-          <div className="grid gap-4">
-            {experiences.map((item) => (
-              <article
-                key={`${item.company}-${item.role}`}
-                className="border border-[var(--border-soft)] p-4 transition hover:border-[var(--accent)]/60 md:p-5"
-              >
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border border-[var(--border-soft)] text-[20px] text-[var(--accent)]">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--text-subtle)]">{item.period}</p>
-                    <h2 className="pb-1 pt-2 text-[19px] font-bold 2xl:text-[26px]">{item.role}</h2>
-                    <p className="text-[14px] font-semibold text-[var(--accent)] 2xl:text-[18px]">{item.company}</p>
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-3 border-t border-[var(--border-soft)] pt-4">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight} className="text-[14px] leading-tight text-[var(--text-muted)] 2xl:text-[18px]">
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+  return (
+    <li className="py-5 sm:py-7">
+      <button
+        id={buttonId}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={onToggle}
+        className="touch-target flex w-full cursor-pointer flex-col gap-2 py-1 text-left sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="text-[20px] font-semibold tracking-tight md:text-[22px]">
+              {item.role}
+            </h3>
+            {item.badge && (
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-subtle)]">
+                {item.badge}
+              </span>
+            )}
           </div>
+          <p className="pt-1 text-[16px] font-medium text-[var(--accent)] md:text-[17px]">
+            {item.company}
+          </p>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-3 sm:justify-end">
+          <p className="font-mono text-[12px] tracking-[0.06em] text-[var(--text-subtle)] sm:text-right">
+            {item.period}
+          </p>
+          <span
+            aria-hidden="true"
+            className={`exp-chevron font-mono text-[12px] text-[var(--text-subtle)] ${
+              open ? 'is-open' : ''
+            }`}
+          >
+            ›
+          </span>
+        </div>
+      </button>
+
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`exp-panel ${open ? 'is-open' : ''}`}
+      >
+        <div className="exp-panel-inner">
+          <ul className="exp-panel-list space-y-2" aria-hidden={!open}>
+            {item.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="text-[16px] leading-relaxed text-[var(--text-muted)] md:text-[17px]"
+              >
+                {highlight}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+    </li>
+  );
+};
+
+const ExperiencePage = () => {
+  const [openByIndex, setOpenByIndex] = useState<boolean[]>(() =>
+    experiences.map((_, index) => index === 0),
+  );
+
+  return (
+    <section id="experience" className="doc-section px-5 py-16 text-[var(--text-primary)] md:px-6 md:py-20">
+      <SectionMark index="02" label="Experience" className="pb-6" />
+
+      <h2 className="text-[clamp(2rem,5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight">
+        Experience
+      </h2>
+      <p className="mt-4 max-w-[36rem] text-[17px] leading-relaxed text-[var(--text-muted)] md:text-[18px]">
+        Production sites and ops tools — clearer UX, fewer breakages, smoother workflows.
+      </p>
+
+      <ol className="mt-10 divide-y divide-[var(--border-soft)] border-y border-[var(--border-soft)]">
+        {experiences.map((item, index) => (
+          <ExperienceRow
+            key={`${item.company}-${item.role}-${item.period}`}
+            item={item}
+            open={Boolean(openByIndex[index])}
+            onToggle={() =>
+              setOpenByIndex((current) =>
+                current.map((isOpen, i) => (i === index ? !isOpen : isOpen)),
+              )
+            }
+          />
+        ))}
+      </ol>
     </section>
   );
 };
