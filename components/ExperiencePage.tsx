@@ -24,7 +24,7 @@ const experiences: ExperienceItem[] = [
     company: 'Buddha Tech',
     period: 'Jan 2023 - Jun 2023',
     summary:
-      'Worked on a legacy web inventory system used by airline Buddha Air for day-to-day stock and operations. Helped improve and organize the existing codebase so features were easier to extend and maintain, built and updated workflows across vehicle inventory, stocks, billing, and orders, and supported staff-facing flows including staff records, pickup, and drop-off tied into the same system.',
+      'Contributed to the development and maintenance of a legacy web-based inventory management system used by Buddha Air for daily operations. Improved and reorganized the existing codebase to enhance maintainability and scalability. Developed and updated workflows for vehicle inventory, stock management, billing, and order processing, while supporting staff operations, including employee records, pickup, and drop-off management.',
   },
   {
     role: 'Developer',
