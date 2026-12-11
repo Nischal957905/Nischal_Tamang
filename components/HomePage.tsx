@@ -94,13 +94,13 @@ const HomePage = () => {
           <p className="pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--text-subtle)]">
             On this page
           </p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          <ul className="grid grid-cols-3 gap-x-4 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
             {jumps.map((item, index) => (
-              <li key={item.sectionId}>
+              <li key={item.sectionId} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => scrollTo(item.sectionId)}
-                  className="touch-target group inline-flex items-center gap-2 px-1 text-[15px] text-[var(--text-secondary)] transition hover:text-[var(--accent)] md:text-[16px]"
+                  className="group inline-flex min-h-11 w-full items-center gap-2 py-1 text-left text-[15px] text-[var(--text-secondary)] transition hover:text-[var(--accent)] sm:w-auto md:text-[16px]"
                 >
                   <span className="font-mono text-[11px] text-[var(--text-subtle)] group-hover:text-[var(--accent)]">
                     {String(index + 1).padStart(2, '0')}
@@ -112,24 +112,24 @@ const HomePage = () => {
           </ul>
         </nav>
 
-        <div className="mt-10 flex items-center gap-5 text-[var(--text-subtle)]">
+        <div className="mt-10 flex items-center gap-8 text-[var(--text-subtle)] sm:gap-8">
           <Link
             href="https://github.com/Nischal957905"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
+            className="touch-icon inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <FaGithub className="text-[20px]" aria-hidden="true" />
+            <FaGithub className="text-[22px]" aria-hidden="true" />
           </Link>
           <Link
             href="https://www.linkedin.com/in/nischal-tamang-072058240/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="touch-icon -m-3 inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
+            className="touch-icon inline-flex items-center justify-center p-3 transition hover:text-[var(--accent)]"
           >
-            <FaLinkedin className="text-[20px]" aria-hidden="true" />
+            <FaLinkedin className="text-[22px]" aria-hidden="true" />
           </Link>
         </div>
       </div>
